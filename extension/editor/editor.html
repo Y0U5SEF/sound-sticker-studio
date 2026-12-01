@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound Sticker Studio</title>
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Sound Sticker Studio</h1>
+    <div id="wa-status" class="pill">Checking WhatsApp Web…</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Picture</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="picture-file" accept="video/*,image/*">
+        <span id="drop-text">Choose or drop a video, GIF or image</span>
+      </label>
+      <div class="preview-wrap" id="source-preview" hidden></div>
+      <div class="grid grid-3">
+        <label>Start (s)<input type="number" id="start" min="0" step="0.01" value="0"></label>
+        <label>Length (s)<input type="number" id="length" min="0.5" max="30" step="0.01" value="5"></label>
+        <label>Fit
+          <select id="fit">
+            <option value="cover">Crop to 1:1 square</option>
+            <option value="contain">Whole picture (transparent bars)</option>
+          </select>
+        </label>
+      </div>
+      <div class="options-row">
+        <div class="length-presets" role="group" aria-label="Quick length">
+          <span>Quick length</span>
+          <button type="button" data-length="3">3 s</button>
+          <button type="button" data-length="5" title="WhatsApp's default">5 s · default</button>
+          <button type="button" data-length="10" title="Recommended maximum">10 s · max</button>
+        </div>
+        <label class="check"><input type="checkbox" id="denoise" checked> Reduce camera noise</label>
+      </div>
+      <p class="hint" id="length-hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Sound</h2>
+      <div class="grid">
+        <label>Source
+          <select id="sound-source">
+            <option value="picture">The video's own sound</option>
+            <option value="file">An audio file</option>
+          </select>
+        </label>
+        <label id="sound-file-label" hidden>Audio file<input type="file" id="sound-file" accept="audio/*,video/*"></label>
+        <label id="sound-start-label" hidden>Audio start (s)<input type="number" id="sound-start" min="0" step="0.1" value="0"></label>
+        <label>Volume<span class="range-row"><input type="range" id="volume" min="0.2" max="2" step="0.1" value="1"><output id="volume-out">100%</output></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Quality and details</h2>
+      <div class="grid grid-2">
+        <label>Size budget
+          <select id="budget">
+            <option value="500000">500 KB · documented limit</option>
+            <option value="1000000">1 MB · used by other tools</option>
+            <option value="1500000">1.5 MB · experimental</option>
+            <option value="2000000">2 MB · experimental</option>
+          </select>
+        </label>
+        <label>Highest fps
+          <select id="max-fps">
+            <option>30</option><option>25</option><option>20</option><option>15</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">The encoder keeps the highest fps it can and searches for the best quality that fits the budget. It lowers fps only when even low quality doesn't fit.</p>
+      <div class="grid grid-details">
+        <label>Emoji<input type="text" id="emoji" value="🔊" maxlength="8"></label>
+        <label>Pack name<input type="text" id="pack-name" maxlength="128" placeholder="My sound stickers"></label>
+        <label>Author<input type="text" id="publisher" maxlength="128" placeholder="Your name"></label>
+      </div>
+      <p class="hint">Stickers with the same pack name and author share a pack ID, so WhatsApp groups them together.</p>
+      <div class="create-row">
+        <button id="create" class="primary" disabled>Create sticker</button>
+        <p class="hint" id="create-hint"></p>
+      </div>
+    </section>
+
+    <section class="card" id="progress-card" hidden>
+      <h2>Encoding</h2>
+      <p id="stage">Loading encoder…</p>
+      <table class="attempts">
+        <thead><tr><th>fps</th><th>quality</th><th>size</th><th>time</th><th></th></tr></thead>
+        <tbody id="attempts"></tbody>
+      </table>
+    </section>
+
+    <section class="card" id="result-card" hidden>
+      <h2>Your sticker</h2>
+      <div class="result">
+        <div class="sticker-stage"><img id="result-img" alt="Sticker preview"></div>
+        <div>
+          <dl id="stats"></dl>
+          <div class="buttons">
+            <button id="play">▶ Play with sound</button>
+            <button id="download-webp">Download .webp</button>
+            <button id="download-ogg">Download .ogg</button>
+          </div>
+          <div class="buttons">
+            <button id="send-own" class="primary">Send to "Message yourself"</button>
+            <button id="send-open">Send to the open chat</button>
+          </div>
+          <p id="send-status" class="hint"></p>
+        </div>
+      </div>
+      <audio id="result-audio"></audio>
+    </section>
+  </main>
+
+  <footer class="credits">
+    <p>Sound Sticker Studio · made by Youssef El Abassi · <a href="../licenses/LICENSE.txt" target="_blank">MIT License</a></p>
+    <details>
+      <summary>Credits and licenses</summary>
+      <ul>
+        <li>WhatsApp Web sending adapted from <a href="https://github.com/haythamasalama/sound-sticker-maker" target="_blank" rel="noopener">sound-sticker-maker</a> by Haytham A. Salama (<a href="../licenses/sound-sticker-maker-MIT.txt" target="_blank">MIT</a>)</li>
+        <li>Encoding by <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener">ffmpeg.wasm</a> by Jerome Wu (<a href="../licenses/ffmpeg.wasm-MIT.txt" target="_blank">MIT</a>)</li>
+        <li>Powered by <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a>, libwebp and libopus. The bundled FFmpeg core is <a href="../licenses/GPL-2.0.txt" target="_blank">GPL-2.0-or-later</a>; <a href="https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10" target="_blank" rel="noopener">source code</a></li>
+        <li><a href="../licenses/THIRD_PARTY_NOTICES.txt" target="_blank">All third-party notices</a></li>
+      </ul>
+      <p>Not affiliated with, endorsed by or sponsored by WhatsApp or Meta. WhatsApp is a trademark of WhatsApp LLC.</p>
+    </details>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Sound Sticker Studio",
+  "version": "0.1.0",
+  "description": "Make smooth, long WhatsApp sound stickers and send them from WhatsApp Web.",
+  "minimum_chrome_version": "111",
+  "action": { "default_title": "Open Sound Sticker Studio" },
+  "background": { "service_worker": "background.js" },
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["whatsapp/bridge.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["whatsapp/page.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

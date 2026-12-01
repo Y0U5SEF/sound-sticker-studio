@@ -1,0 +1,65 @@
+Sound Sticker Studio - third-party notices
+==========================================
+
+Sound Sticker Studio is Copyright (c) 2026 Youssef El Abassi and released under
+the MIT License (see LICENSE.txt). It includes or adapts the work below.
+
+
+1. sound-sticker-maker
+----------------------
+Copyright (c) 2026 Haytham A. Salama
+License: MIT (see sound-sticker-maker-MIT.txt)
+Source:  https://github.com/haythamasalama/sound-sticker-maker
+
+whatsapp/page.js adapts the WhatsApp Web module calls (sound upload and
+sticker send) from apps/extension/src/page/whatsapp.ts.
+
+
+2. ffmpeg.wasm (@ffmpeg/ffmpeg 0.12.15, @ffmpeg/util 0.12.2)
+-------------------------------------------------------------
+Copyright (c) 2019 Jerome Wu
+License: MIT (see ffmpeg.wasm-MIT.txt)
+Source:  https://github.com/ffmpegwasm/ffmpeg.wasm
+Files:   vendor/ffmpeg/
+
+
+3. ffmpeg.wasm core (@ffmpeg/core 0.12.10)
+------------------------------------------
+License: GNU General Public License, version 2 or (at your option) any later
+         version (see GPL-2.0.txt)
+Files:   vendor/core/ffmpeg-core.js, vendor/core/ffmpeg-core.wasm
+
+This is FFmpeg n5.1.4 compiled to WebAssembly with --enable-gpl. It is shipped
+unmodified, exactly as published on npm. Its complete corresponding source code
+and build scripts are available at:
+
+  https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10
+  https://github.com/FFmpeg/FFmpeg/tree/n5.1.4
+
+The build links these libraries, each under its own license:
+
+  FFmpeg       LGPL-2.1-or-later / GPL-2.0-or-later   https://ffmpeg.org
+  libwebp      BSD-3-Clause                           https://chromium.googlesource.com/webm/libwebp
+  libopus      BSD-3-Clause                           https://opus-codec.org
+  libvpx       BSD-3-Clause                           https://chromium.googlesource.com/webm/libvpx
+  x264         GPL-2.0-or-later                       https://code.videolan.org/videolan/x264
+  x265         GPL-2.0-or-later                       https://bitbucket.org/multicoreware/x265_git
+  LAME         LGPL-2.0-or-later                      https://lame.sourceforge.io
+  libtheora    BSD-3-Clause                           https://theora.org
+  libvorbis    BSD-3-Clause                           https://xiph.org/vorbis
+  zlib         Zlib                                   https://zlib.net
+  FreeType     FTL / GPL-2.0                          https://freetype.org
+  FriBidi      LGPL-2.1-or-later                      https://github.com/fribidi/fribidi
+  libass       ISC                                    https://github.com/libass/libass
+  zimg         WTFPL                                  https://github.com/sekrit-twc/zimg
+
+If you received this extension and cannot reach those links, you may request
+the corresponding source from the distributor of this extension, as permitted
+by section 3 of the GPL.
+
+
+Trademarks
+----------
+WhatsApp is a trademark of WhatsApp LLC / Meta Platforms, Inc. Sound Sticker
+Studio is an independent project and is not affiliated with, endorsed by or
+sponsored by WhatsApp or Meta.

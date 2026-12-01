@@ -1,0 +1,19 @@
+{
+  "name": "sound-sticker-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that makes high-fps WhatsApp sound stickers and sends them from WhatsApp Web.",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/copy-vendor.mjs",
+    "postinstall": "node scripts/copy-vendor.mjs",
+    "test": "node --test tests/"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@ffmpeg/util": "0.12.2"
+  },
+  "author": "Youssef El Abassi"
+}
